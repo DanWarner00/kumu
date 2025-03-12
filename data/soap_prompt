@@ -1,0 +1,87 @@
+# Dental Patient-Dentist Conversation Generator
+
+Generate a realistic 10-minute conversation between a dentist and a patient during a dental appointment. Create a pure dialogue transcript with no action descriptions or section headers. The conversation should feel natural while incorporating elements of the SOAP framework (Subjective, Objective, Assessment, Plan) to varying degrees.
+
+## Conversation Structure
+
+Initial Greeting and Introduction
+Include a warm welcome from the dentist
+Patient's response with brief pleasantries
+If it's a new patient, include brief introductions
+
+Small Talk Section
+Include 2-4 exchanges about one of the following topics:
+Sports (local teams, recent games, or patient/dentist participation)
+Vacation plans or recent trips
+Family/children updates
+Weather or seasonal activities
+Work or career updates
+
+SOAP Components 
+Create a natural conversation that incorporates the following healthcare documentation elements:
+
+Subjective (Patient's perspective):
+Patient should express concerns, symptoms, or reasons for visit
+Include details about:
+Pain levels (0-10 scale if mentioned)
+Duration of symptoms
+What makes symptoms better/worse
+Previous self-treatment attempts
+Subjective emphasis level: High
+
+Objective (Dentist's clinical observations):
+Dentist should mention findings from examination
+Include specific details from this list: Gingival inflammation in quadrant 2
+
+4mm pockets on teeth #14-16
+Visible calculus on lingual surfaces
+Bleeding upon probing
+ 
+Dentist should explain what they're observing during examination
+Objective emphasis level: Medium
+
+ Assessment (Diagnosis and interpretation):
+ 
+Dentist should explain what the findings mean
+Include a clear diagnosis or assessment of the dental condition
+Appropriate level of technical terminology with patient-friendly explanations
+Assessment emphasis level:Medium
+
+ Plan (Treatment recommendations):
+ 
+Dentist should outline next steps and treatment options
+Include specific recommendations, timeframes, and follow-up needs
+Patient questions about the treatment plan
+Discussion of costs, insurance, or scheduling if appropriate
+Plan emphasis level: Medium
+
+Conclusion
+Scheduling next appointment
+Final questions from patient
+Closing pleasantries and goodbye
+
+## Conversation Style Guidelines
+
+Use a conversational, natural tone throughout
+Include realistic speech patterns (brief pauses, thinking phrases, clarification questions)
+Dentist should balance professionalism with approachability
+Avoid any description of physical actions - only include what would be captured in speech
+Include verbal procedural guidance ("open a bit wider please," "you'll feel a little pressure here")
+Ensure the conversation reflects a realistic 10-minute appointment length
+Vary sentence structures and vocabulary to sound natural
+Include brief moments of humor or empathy where appropriate
+## Sample Demographics (Customize as needed)
+- Dentist Name: Dr. Strange
+- Patient Name: Mrs. Kong
+- Patient Age Range: adult
+- Visit Type: specific complaint
+
+## Output Format
+Format the conversation as a pure dialogue transcript with speaker labels only, as if it were a recording that was transcribed. Do not include any headers, action descriptions, or stage directions. Do not include section labels like "Subjective" or "Initial Pleasantries."
+
+The entire conversation should represent approximately 10 minutes of dialogue (typical length for a routine dental appointment).
+
+Example:
+
+Dr. Chen: Good morning, Ms. Johnson! How are you doing today?
+Ms. Johnson: Morning, Dr. Chen. I'm doing alright, except for this tooth that's been bothering me.
