@@ -1,0 +1,160 @@
+<!-- templates/about.html -->
+{% extends 'base.html' %}
+
+{% block title %}About - KUMU{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0"><i class="fas fa-info-circle text-primary me-2"></i>About KUMU</h3>
+            </div>
+            <div class="card-body">
+                <h4 class="mb-4">What is SOAP Analysis?</h4>
+
+                <p class="lead">
+                    SOAP is a standardized method for documenting patient encounters in healthcare settings, including dental practices.
+                </p>
+
+                <div class="row mb-5">
+                    <div class="col-md-6">
+                        <div class="card h-100 soap-card subjective-card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <span class="soap-badge s-badge me-2">S</span>Subjective
+                                </h5>
+                                <p class="card-text">
+                                    Information provided by the patient about their symptoms, concerns, and experiences, including:
+                                </p>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Chief complaint</li>
+                                    <li class="list-group-item">History of present illness</li>
+                                    <li class="list-group-item">Medical history</li>
+                                    <li class="list-group-item">Patient's description of pain or discomfort</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 soap-card objective-card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <span class="soap-badge o-badge me-2">O</span>Objective
+                                </h5>
+                                <p class="card-text">
+                                    Clinical findings and measurements by the dental professional, including:
+                                </p>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Intraoral examination</li>
+                                    <li class="list-group-item">Extraoral examination</li>
+                                    <li class="list-group-item">Vital signs</li>
+                                    <li class="list-group-item">X-ray findings</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-5">
+                    <div class="col-md-6">
+                        <div class="card h-100 soap-card assessment-card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <span class="soap-badge a-badge me-2">A</span>Assessment
+                                </h5>
+                                <p class="card-text">
+                                    Diagnosis and professional evaluation of the patient's conditions:
+                                </p>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Dental diagnosis</li>
+                                    <li class="list-group-item">Differential diagnoses</li>
+                                    <li class="list-group-item">Severity assessment</li>
+                                    <li class="list-group-item">Prognosis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 soap-card plan-card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <span class="soap-badge p-badge me-2">P</span>Plan
+                                </h5>
+                                <p class="card-text">
+                                    Treatment recommendations and follow-up care:
+                                </p>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">Treatment procedures</li>
+                                    <li class="list-group-item">Medications prescribed</li>
+                                    <li class="list-group-item">Oral hygiene instructions</li>
+                                    <li class="list-group-item">Follow-up appointments</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="mb-4">Why Use SOAP Notes?</h4>
+                <p>
+                    SOAP notes provide a structured approach to documentation that ensures consistency and completeness in patient records. Benefits include:
+                </p>
+
+                <div class="row mb-5">
+                    <div class="col-md-4">
+                        <div class="feature-box text-center">
+                            <div class="feature-icon-large mb-3">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h5>Comprehensive Documentation</h5>
+                            <p>Ensures all critical information is captured in a standardized format</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-box text-center">
+                            <div class="feature-icon-large mb-3">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h5>Improved Communication</h5>
+                            <p>Facilitates clear information transfer between healthcare providers</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-box text-center">
+                            <div class="feature-icon-large mb-3">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h5>Legal Protection</h5>
+                            <p>Provides thorough documentation for legal and insurance purposes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="mb-4">About KUMU</h4>
+                <p>
+                    KUMU uses artificial intelligence to automatically extract and organize information from dental conversations into properly structured SOAP notes. Our tool helps dental professionals:
+                </p>
+
+                <ul class="list-group mb-4">
+                    <li class="list-group-item">
+                        <i class="fas fa-clock text-primary me-2"></i>
+                        <strong>Save time</strong> by automating the documentation process
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check-double text-primary me-2"></i>
+                        <strong>Ensure completeness</strong> by systematically organizing information
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-user-md text-primary me-2"></i>
+                        <strong>Focus more on patient care</strong> and less on paperwork
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-comments text-primary me-2"></i>
+                        <strong>Track personal conversation</strong> to build stronger patient relationships
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

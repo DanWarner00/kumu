@@ -14,7 +14,7 @@ class SOAPState(TypedDict):
     objective: str
     assessment: str
     plan: str
-    conversation_summary: str  # New field for personal conversation
+    conversation_summary: str  # For personal conversation
     final_summary: str
 
 
@@ -49,6 +49,7 @@ class PlanOutput(BaseModel):
 class ConversationOutput(BaseModel):
     summary: str
     topics: List[str]
+    details: Dict[str, str]  # Added field for more detailed topic breakdown
 
 
 # Node functions for each SOAP component
@@ -258,30 +259,105 @@ def analyze_plan(state: SOAPState) -> Dict:
 
 def analyze_conversation(state: SOAPState) -> Dict:
     """Extract personal conversation topics unrelated to dental care."""
-    llm = get_local_mistral(temperature=0.3)  # Moderate temperature
+    llm = get_local_mistral(temperature=0.1)  # Very low temperature for factual extraction
 
     prompt = f"""
-    Extract ONLY the personal, non-dental conversation from this dental visit transcript.
+    You are an expert at identifying SPECIFIC personal details shared during a dental appointment.
 
-    Focus on topics such as:
-    - Hobbies and recreational activities
-    - Places people live or have lived
-    - Family members and relationships
-    - Work, career, or education
-    - Travel or relocation experiences
-    - Local community or neighborhoods
-    - Weather or seasonal topics
-    - Any other personal, non-medical topics
+    FOCUS EXCLUSIVELY on extracting SPECIFIC personal facts about the patient's life, work, hobbies, family, etc.
 
-    DO NOT include any dental-related information about teeth, treatment, or oral health.
+    DO NOT mention anything about:
+    - Teeth, dental health, or oral hygiene
+    - Medical conditions or symptoms
+    - Treatment plans or procedures
+    - Dental appointments or scheduling
+    - Payments or insurance
 
-    Format your response as a simple bulleted list of the personal topics discussed.
+    Examples of what TO extract (be this specific):
+    - "Patient plays basketball twice weekly and has a tournament in June"
+    - "Patient works as a junior software developer at CyberSystems downtown"
+    - "Patient has recently retired"
+    - "Patient used to live in this state but has just moved"
+    - "Patient recently moved to the area three months ago"
+    - "Patient played basketball at Michigan State University"
+    - "Patient has been teaching themselves guitar for the past year"
+    - "Patient enjoys hiking outside the city"
 
-    Text: {state['input_text']}
+    INSTRUCTIONS:
+    1. Extract ONLY non-dental personal facts and details
+    2. Be SPECIFIC - include names, places, timeframes mentioned
+    3. Format as a bulleted list of distinct facts
+    4. Each bullet should contain ONE specific detail
+    5. Use the patient's exact wording when possible
+
+    Input transcript: {state['input_text']}
+
+    FORMAT YOUR RESPONSE EXACTLY LIKE THIS:
+
+    # Personal Details
+
+    * [Specific personal fact about work]
+    * [Specific personal fact about hobbies]
+    * [Specific personal fact about family]
+    * [Additional specific details shared]
+
+    DO NOT include ANY dental-related information whatsoever.
     """
 
-    personal_conversation = llm.invoke(prompt)
-    return {"conversation_summary": personal_conversation}
+    # Get raw extraction of personal details
+    extraction_output = llm.invoke(prompt)
+
+    # Apply a strict filter to ensure no dental content remains
+    dental_terms = [
+        "tooth", "teeth", "dental", "dentist", "filling", "crown", "cavity",
+        "brush", "floss", "gum", "molar", "root canal", "x-ray", "cleaning",
+        "appointment", "insurance", "treatment", "procedure", "tmj", "jaw pain",
+        "grinding", "night guard", "sensitivity", "decay", "plaque", "tartar",
+        "hygienist", "periodontal", "wisdom teeth"
+    ]
+
+    # Filter out any lines containing dental terms
+    filtered_lines = []
+    for line in extraction_output.split("\n"):
+        if not any(term in line.lower() for term in dental_terms):
+            filtered_lines.append(line)
+
+    filtered_output = "\n".join(filtered_lines)
+
+    # If we lost too much content, try again with a more explicit approach
+    if len(filtered_output.strip()) < 100 or "* " not in filtered_output:
+        retry_prompt = f"""
+        Extract ONLY the following specific personal information from this dental visit transcript:
+
+        1. Patient's job/career details
+        2. Patient's hobbies and interests
+        3. Patient's education background
+        4. Patient's living situation/recent moves
+        5. Any other personal life details shared
+
+        Format as bullet points with SPECIFIC details. DO NOT mention ANYTHING about dental care, teeth, oral health, treatment, or medical conditions.
+
+        Input transcript: {state['input_text']}
+        """
+
+        extraction_output = llm.invoke(retry_prompt)
+        filtered_lines = []
+        for line in extraction_output.split("\n"):
+            if not any(term in line.lower() for term in dental_terms):
+                filtered_lines.append(line)
+
+        filtered_output = "\n".join(filtered_lines)
+
+    # Ensure we have a proper header
+    if "# Personal Details" not in filtered_output:
+        filtered_output = "# Personal Details\n\n" + filtered_output
+
+    # If we still have nothing useful, provide a clear message
+    if len(filtered_output.strip()) < 50:
+        filtered_output = "# Personal Details\n\n* No significant non-dental personal details were shared in this conversation."
+
+    return {"conversation_summary": filtered_output}
+
 def create_final_summary(state: SOAPState) -> Dict:
     """Create a comprehensive SOAP summary."""
     llm = get_local_mistral(temperature=0.4)  # Very low temperature to reduce hallucinations
@@ -290,7 +366,8 @@ def create_final_summary(state: SOAPState) -> Dict:
     has_conversation = (
             state.get('conversation_summary') and
             len(state.get('conversation_summary', '').strip()) > 10 and
-            "limited" not in state.get('conversation_summary', '').lower()
+            "limited" not in state.get('conversation_summary', '').lower() and
+            "no personal" not in state.get('conversation_summary', '').lower()
     )
 
     # If we don't have conversation content, don't mention it in the prompt
@@ -372,7 +449,7 @@ def create_final_summary(state: SOAPState) -> Dict:
         [Include only explicitly stated treatment plan and recommendations]
 
         ## PERSONAL CONVERSATION
-        [Include any personal, non-dental conversation topics discussed]
+        [Include the personal conversation summary as provided]
 
         Use the following information to create this summary:
 
@@ -395,6 +472,8 @@ def create_final_summary(state: SOAPState) -> Dict:
         response = response.strip() + f"\n\n## PERSONAL CONVERSATION\n{state['conversation_summary']}"
 
     return {"final_summary": response}
+
+
 # Build the graph
 def build_soap_graph():
     # Initialize our graph

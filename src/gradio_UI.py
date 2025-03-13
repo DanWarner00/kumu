@@ -5,7 +5,7 @@ import sys
 import re
 
 # Import your existing code
-from kumu_framework1 import process_dental_record
+from soap_analysis import process_dental_record
 
 
 def extract_soap_sections(final_summary):

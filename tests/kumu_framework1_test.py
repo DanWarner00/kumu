@@ -1,84 +1,107 @@
 """
-Simple test script for the SOAP dental analysis framework.
-This script imports the kumu_framework1 module and tests its functionality.
+Debug test script for SOAP analysis
+Captures and displays intermediate results of the SOAP analysis process
 """
 
-import sys
-import re
-from src.kumu_framework1 import process_dental_record, build_soap_graph
+import time
+from src. soap_analysis import build_soap_graph
 
+# Configure your test file path here
+TEST_FILE_PATH = "../data/6659.txt"  # Change this to your transcript file path
 
-def extract_sections(full_summary):
-    """Extract and return each section from the final SOAP summary."""
-    sections = {}
+def print_section(title, content):
+    """Print a formatted section with title and content"""
+    separator = "=" * 80
+    print(f"\n{separator}")
+    print(f" {title} ".center(80, "="))
+    print(f"{separator}\n")
+    print(content)
+    print("\n")
 
-    # Define all section headers to extract
-    section_names = ['SUBJECTIVE', 'OBJECTIVE', 'ASSESSMENT', 'PLAN', 'PERSONAL CONVERSATION']
+def run_debug_test():
+    """Run the SOAP analysis on the test file with debugging"""
+    print(f"Processing file: {TEST_FILE_PATH}")
+    print("This may take a minute depending on the model speed...\n")
 
-    # Extract each section
-    for i, name in enumerate(section_names):
-        # Find the section content between the current header and the next one (or end of text)
-        pattern = f"## {name}\\s+(.*?)(?=## |$)"
-        match = re.search(pattern, full_summary, re.DOTALL)
-
-        if match:
-            sections[name.lower().replace(' ', '_')] = match.group(1).strip()
-        else:
-            sections[name.lower().replace(' ', '_')] = f"Section '{name}' not found"
-
-    return sections
-
-
-def test_soap_analysis(file_path):
-    """
-    Run the SOAP analysis on a file and display each section.
-
-    Args:
-        file_path: Path to the dental record text file
-    """
     try:
-        # Process the file using the full pipeline
-        print(f"Processing file: {file_path}")
-        full_summary = process_dental_record(file_path)
+        # Read the input file
+        with open(TEST_FILE_PATH, 'r') as file:
+            input_text = file.read()
+            print(f"Successfully read file: {len(input_text)} characters")
 
-        # Extract each section from the summary
-        print("Extracting individual sections...")
-        sections = extract_sections(full_summary)
+        # Create the graph
+        print("Building SOAP graph...")
+        soap_graph = build_soap_graph()
+        print("SOAP graph built successfully")
 
-        # Print each section with character count
-        print("\n===== SOAP ANALYSIS RESULTS =====\n")
+        # Instead of running the full pipeline at once, let's process step by step
+        print("\nRunning SOAP analysis steps separately:")
 
-        for name, content in sections.items():
-            display_name = name.upper().replace('_', ' ')
-            print(f"--- {display_name} ({len(content)} characters) ---")
-            print(content)
-            print("-" * 50 + "\n")
+        # Initial state
+        state = {"input_text": input_text}
 
-        # Print the full summary
-        print("===== FULL SUMMARY =====\n")
-        print(full_summary)
+        # Step 1: Subjective
+        print("\nProcessing SUBJECTIVE component...")
+        start_time = time.time()
+        from src.soap_analysis import analyze_subjective
+        subjective_result = analyze_subjective(state)
+        print(f"SUBJECTIVE processing completed in {time.time() - start_time:.2f} seconds")
+        state.update(subjective_result)
+        print_section("SUBJECTIVE RESULT", state["subjective"])
 
-        return True
+        # Step 2: Objective
+        print("\nProcessing OBJECTIVE component...")
+        start_time = time.time()
+        from src.soap_analysis import analyze_objective
+        objective_result = analyze_objective(state)
+        print(f"OBJECTIVE processing completed in {time.time() - start_time:.2f} seconds")
+        state.update(objective_result)
+        print_section("OBJECTIVE RESULT", state["objective"])
 
+        # Step 3: Assessment
+        print("\nProcessing ASSESSMENT component...")
+        start_time = time.time()
+        from src.soap_analysis import analyze_assessment
+        assessment_result = analyze_assessment(state)
+        print(f"ASSESSMENT processing completed in {time.time() - start_time:.2f} seconds")
+        state.update(assessment_result)
+        print_section("ASSESSMENT RESULT", state["assessment"])
+
+        # Step 4: Plan
+        print("\nProcessing PLAN component...")
+        start_time = time.time()
+        from src.soap_analysis import analyze_plan
+        plan_result = analyze_plan(state)
+        print(f"PLAN processing completed in {time.time() - start_time:.2f} seconds")
+        state.update(plan_result)
+        print_section("PLAN RESULT", state["plan"])
+
+        # Step 5: Conversation
+        print("\nProcessing PERSONAL CONVERSATION component...")
+        start_time = time.time()
+        from src.soap_analysis import analyze_conversation
+        conversation_result = analyze_conversation(state)
+        print(f"CONVERSATION processing completed in {time.time() - start_time:.2f} seconds")
+        state.update(conversation_result)
+        print_section("PERSONAL CONVERSATION RESULT", state["conversation_summary"])
+
+        # Step 6: Final Summary
+        print("\nCreating FINAL SUMMARY...")
+        start_time = time.time()
+        from src.soap_analysis import create_final_summary
+        final_result = create_final_summary(state)
+        print(f"FINAL SUMMARY created in {time.time() - start_time:.2f} seconds")
+        state.update(final_result)
+        print_section("FINAL SOAP SUMMARY", state["final_summary"])
+
+    except FileNotFoundError:
+        print(f"Error: The file '{TEST_FILE_PATH}' was not found.")
+        print(f"Current file path is relative to: {__file__}")
     except Exception as e:
-        print(f"Error running SOAP analysis: {str(e)}")
         import traceback
-        traceback.print_exc()
-        return False
+        print(f"Error: {str(e)}")
+        print(traceback.format_exc())
 
-
+# Run the test when executed directly
 if __name__ == "__main__":
-    # Get the file path from command-line argument or use a default
-    if len(sys.argv) > 1:
-        file_path = sys.argv[1]
-    else:
-        file_path = "../data/6659.txt"  # Default file if none provided
-        print(f"No file specified, using default: {file_path}")
-
-    # Run the test
-    success = test_soap_analysis(file_path)
-
-    if success:
-        print("\nTest completed successfully!")
-    else:
-        print("\nTest completed with errors.")
+    run_debug_test()
