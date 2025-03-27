@@ -92,6 +92,11 @@ body {
   background-color: transparent;
 }
 
+.nav-tabs .nav-link:hover:not(.active) {
+  border-color: transparent;
+  background-color: #f8f9fa;
+}
+
 .nav-pills .nav-link {
   border-radius: 50px;
   padding: 0.5rem 1.25rem;
@@ -160,11 +165,11 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 16px;
   color: white;
 }
 
@@ -182,6 +187,10 @@ body {
 
 .p-badge {
   background-color: var(--plan);
+}
+
+.personal-badge {
+  background-color: var(--personal);
 }
 
 .soap-section {
@@ -396,6 +405,120 @@ input[type="file"] {
   background-color: #f8f9fa;
 }
 
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.loading-message {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 80px;
+  height: 80px;
+}
+
+.loading-spinner:after {
+  content: " ";
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 8px;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  border-color: #fff transparent #fff transparent;
+  animation: loading-spinner 1.2s linear infinite;
+}
+
+@keyframes loading-spinner {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Editable content styling */
+.content-editor {
+  min-height: 150px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.soap-content {
+  padding: 1.5rem;
+}
+
+.content-display {
+  transition: all 0.3s ease;
+}
+
+.content-edit {
+  transition: all 0.3s ease;
+}
+
+.edit-controls {
+  transition: all 0.3s ease;
+}
+
+/* Slightly highlight editable regions on hover */
+.soap-result-card:hover .edit-controls {
+  opacity: 1;
+}
+
+.edit-controls {
+  opacity: 0.7;
+}
+
+.soap-result-card {
+  border: 1px solid rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.soap-result-card:hover {
+  border-color: var(--primary-light);
+}
+
+/* Section-specific coloring */
+.soap-result-card:nth-child(1) .card-header {
+  border-bottom: 2px solid var(--subjective);
+}
+
+.soap-result-card:nth-child(2) .card-header {
+  border-bottom: 2px solid var(--objective);
+}
+
+.soap-result-card:nth-child(3) .card-header {
+  border-bottom: 2px solid var(--assessment);
+}
+
+.soap-result-card:nth-child(4) .card-header {
+  border-bottom: 2px solid var(--plan);
+}
+
+.soap-result-card:nth-child(5) .card-header {
+  border-bottom: 2px solid var(--personal);
+}
+
 /* For printing */
 @media print {
   .navbar, .footer, .action-buttons, .print-btn, .soap-nav {
@@ -439,6 +562,11 @@ input[type="file"] {
 
   .action-buttons .btn {
     width: 100%;
+  }
+
+  .soap-diagram {
+    max-width: 200px;
+    margin: 0 auto;
   }
 
   .nav-tabs .nav-link {

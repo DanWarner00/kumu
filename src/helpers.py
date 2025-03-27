@@ -21,7 +21,7 @@ def convert_markdown_to_html(markdown_text):
     )
 
     # Use BeautifulSoup to enhance the HTML with specific styling
-    soup = BeautifulSoup(html, 'html.parser')
+    soup = BeautifulSoup(html, 'templates.parser')
 
     # Step 1: First collect all h2 elements and their styling information
     h2_elements = []

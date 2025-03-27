@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversation Generated</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        .result-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+        .patient-info {
+            background-color: #e9ecef;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+        .conversation {
+            font-family: monospace;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            max-height: 600px;
+            overflow-y: auto;
+            line-height: 1.2;
+        }
+        /* Remove white-space: pre-wrap to prevent extra whitespace */
+        .conversation p {
+            margin: 0;
+            padding: 0;
+            white-space: normal;
+        }
+        .doctor-line {
+            color: #0d6efd;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+        .patient-line {
+            color: #198754;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+        .btn-actions {
+            margin-top: 1.5rem;
+        }
+        .flash-message {
+            margin-bottom: 1.5rem;
+        }
+        .diagnosis-badge {
+            background-color: #dc3545;
+            color: white;
+            font-weight: bold;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.5rem;
+            margin-left: 0.5rem;
+        }
+        .model-badge {
+            background-color: #6610f2;
+            color: white;
+            font-weight: bold;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.5rem;
+        }
+        .length-badge {
+            background-color: #20c997;
+            color: white;
+            font-weight: bold;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="result-container">
+            <h1 class="text-center">Generated Conversation</h1>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="patient-info">
+                <h3>Patient Information</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Name:</strong> {{ patient.name }}</p>
+                        <p><strong>Age:</strong> {{ patient.age }}</p>
+                        <p><strong>Gender:</strong> {{ patient.gender }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Description Ability:</strong> {{ patient.description_ability }}/10</p>
+                        <p><strong>Last Visit:</strong> {{ patient.last_visit_months_ago }} months ago</p>
+                        <p><strong>Conversation Length:</strong> <span class="length-badge">{{ patient.conversation_length }}</span></p>
+                    </div>
+                </div>
+                <p><strong>Diagnosis:</strong> <span class="diagnosis-badge">{{ patient.diagnosis }}</span></p>
+                <p><strong>Model:</strong> <span class="model-badge">{{ model_info }}</span></p>
+                <p><strong>Saved as:</strong> {{ filename }}</p>
+            </div>
+
+            <h3>Conversation</h3>
+            <div class="conversation" id="conversation-text">
+            {% for line in conversation.split('\n') %}
+                {% if line.strip() %}
+                    {% if line.startswith('Doctor:') %}
+                        <p class="doctor-line">{{ line }}</p>
+                    {% elif line.startswith('Patient:') %}
+                        <p class="patient-line">{{ line }}</p>
+                    {% else %}
+                        <p>{{ line }}</p>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+            </div>
+
+            <div class="btn-actions d-flex justify-content-between">
+                <div>
+                    <a href="/" class="btn btn-primary">Generate Another</a>
+                    <a href="/conversations" class="btn btn-outline-secondary">View All Conversations</a>
+                </div>
+                <button class="btn btn-outline-success" onclick="copyToClipboard()">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const text = document.getElementById('conversation-text').innerText;
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Conversation copied to clipboard!');
+            }, function(err) {
+                console.error('Could not copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

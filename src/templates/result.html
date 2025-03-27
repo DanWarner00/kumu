@@ -1,4 +1,4 @@
-<!-- templates/result.html -->
+<!-- templates/result.templates -->
 {% extends 'base.html' %}
 
 {% block title %}KUMU - Analysis Results{% endblock %}
@@ -19,9 +19,9 @@
                     <a href="javascript:window.print()" class="btn btn-primary ms-2">
                         <i class="fas fa-print me-2"></i>Print
                     </a>
-                    <a href="{{ url_for('download', filename=filename) }}" class="btn btn-success ms-2">
-                        <i class="fas fa-download me-2"></i>Download
-                    </a>
+                    <button form="save-all-form" type="submit" class="btn btn-success ms-2">
+                        <i class="fas fa-save me-2"></i>Save All Changes
+                    </button>
                 </div>
             </div>
             <hr>
@@ -36,31 +36,163 @@
         </div>
     </div>
 
-    <div class="row justify-content-center">
-        <div class="col-lg-12">
-            <div class="card soap-result-card mb-4">
-                <div class="card-header">
-                    <ul class="nav nav-pills soap-nav" id="soapTabs">
-                        <li class="nav-item">
-                            <a class="nav-link active" href="#full-content">
-                                <i class="fas fa-file-medical me-1"></i> Full Report
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="card-body soap-content">
-                    <!-- Full Report Content -->
-                    <div id="full-content">
-                        {{ result|safe }}
+    <!-- Hidden form to save all sections at once -->
+    <form id="save-all-form" action="{{ url_for('save_edits') }}" method="post">
+        <input type="hidden" name="filename" value="{{ filename }}">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <!-- Subjective Section -->
+                <div class="card soap-result-card mb-4">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <span class="soap-badge s-badge me-2">S</span>
+                            Subjective
+                        </h4>
+                        <div class="edit-controls">
+                            <button type="button" class="btn btn-sm btn-outline-primary edit-toggle" data-target="subjective-content">
+                                <i class="fas fa-pencil-alt me-1"></i>Edit
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body soap-content">
+                        <div id="subjective-display" class="content-display">
+                            {{ subjective_html|safe }}
+                        </div>
+                        <div id="subjective-edit" class="content-edit" style="display:none;">
+                            <textarea name="subjective" class="form-control content-editor" rows="10">{{ subjective_raw }}</textarea>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Objective Section -->
+                <div class="card soap-result-card mb-4">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <span class="soap-badge o-badge me-2">O</span>
+                            Objective
+                        </h4>
+                        <div class="edit-controls">
+                            <button type="button" class="btn btn-sm btn-outline-primary edit-toggle" data-target="objective-content">
+                                <i class="fas fa-pencil-alt me-1"></i>Edit
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body soap-content">
+                        <div id="objective-display" class="content-display">
+                            {{ objective_html|safe }}
+                        </div>
+                        <div id="objective-edit" class="content-edit" style="display:none;">
+                            <textarea name="objective" class="form-control content-editor" rows="10">{{ objective_raw }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assessment Section -->
+                <div class="card soap-result-card mb-4">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <span class="soap-badge a-badge me-2">A</span>
+                            Assessment
+                        </h4>
+                        <div class="edit-controls">
+                            <button type="button" class="btn btn-sm btn-outline-primary edit-toggle" data-target="assessment-content">
+                                <i class="fas fa-pencil-alt me-1"></i>Edit
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body soap-content">
+                        <div id="assessment-display" class="content-display">
+                            {{ assessment_html|safe }}
+                        </div>
+                        <div id="assessment-edit" class="content-edit" style="display:none;">
+                            <textarea name="assessment" class="form-control content-editor" rows="10">{{ assessment_raw }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plan Section -->
+                <div class="card soap-result-card mb-4">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <span class="soap-badge p-badge me-2">P</span>
+                            Plan
+                        </h4>
+                        <div class="edit-controls">
+                            <button type="button" class="btn btn-sm btn-outline-primary edit-toggle" data-target="plan-content">
+                                <i class="fas fa-pencil-alt me-1"></i>Edit
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body soap-content">
+                        <div id="plan-display" class="content-display">
+                            {{ plan_html|safe }}
+                        </div>
+                        <div id="plan-edit" class="content-edit" style="display:none;">
+                            <textarea name="plan" class="form-control content-editor" rows="10">{{ plan_raw }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Conversation Section -->
+                {% if conversation_html %}
+                <div class="card soap-result-card mb-4">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <span class="soap-badge personal-badge me-2">P</span>
+                            Personal Conversation
+                        </h4>
+                        <div class="edit-controls">
+                            <button type="button" class="btn btn-sm btn-outline-primary edit-toggle" data-target="conversation-content">
+                                <i class="fas fa-pencil-alt me-1"></i>Edit
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body soap-content">
+                        <div id="conversation-display" class="content-display">
+                            {{ conversation_html|safe }}
+                        </div>
+                        <div id="conversation-edit" class="content-edit" style="display:none;">
+                            <textarea name="conversation" class="form-control content-editor" rows="10">{{ conversation_raw }}</textarea>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
             </div>
         </div>
-    </div>
+    </form>
 </div>
 
 <!-- Print Button (Fixed) -->
 <a href="javascript:window.print()" class="btn btn-primary print-btn d-print-none">
     <i class="fas fa-print"></i>
 </a>
+
+<script>
+// Minimal JavaScript required for the edit toggles
+document.addEventListener('DOMContentLoaded', function() {
+    const editButtons = document.querySelectorAll('.edit-toggle');
+
+    editButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            const section = targetId.split('-')[0];
+
+            // Toggle between display and edit modes
+            const displayDiv = document.getElementById(section + '-display');
+            const editDiv = document.getElementById(section + '-edit');
+
+            if (displayDiv.style.display !== 'none') {
+                displayDiv.style.display = 'none';
+                editDiv.style.display = 'block';
+                this.innerHTML = '<i class="fas fa-eye me-1"></i>View';
+            } else {
+                displayDiv.style.display = 'block';
+                editDiv.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-pencil-alt me-1"></i>Edit';
+            }
+        });
+    });
+});
+</script>
 {% endblock %}

@@ -1,4 +1,4 @@
-<!-- templates/index.html -->
+<!-- templates/index.templates -->
 {% extends 'base.html' %}
 
 {% block title %}KUMU - Dental SOAP Analysis{% endblock %}
@@ -65,7 +65,7 @@
                 <div class="tab-content" id="uploadTabsContent">
                     <!-- Upload File Tab -->
                     <div class="tab-pane {% if request.args.get('tab') != 'paste' and request.args.get('tab') != 'recent' %}show active{% endif %}" id="upload-tab-pane">
-                        <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data" class="text-center">
+                        <form action="{{ url_for('analyzing_file') }}" method="post" enctype="multipart/form-data" class="text-center">
                             <div class="upload-container">
                                 <div class="mb-4">
                                     <label for="fileInput" class="form-label">Select a transcript file to analyze</label>
@@ -81,7 +81,7 @@
 
                     <!-- Paste Text Tab -->
                     <div class="tab-pane {% if request.args.get('tab') == 'paste' %}show active{% endif %}" id="paste-tab-pane">
-                        <form action="{{ url_for('analyze_text') }}" method="post">
+                        <form action="{{ url_for('analyzing_text') }}" method="post">
                             <div class="mb-3">
                                 <label for="textInput" class="form-label">Paste your transcript text below:</label>
                                 <textarea class="form-control" id="textInput" name="text" rows="12" placeholder="Paste your conversation transcript here..." required></textarea>
@@ -100,7 +100,7 @@
                             {% set recent_files = get_recent_files() %}
                             {% if recent_files %}
                                 {% for file in recent_files %}
-                                    <a href="{{ url_for('analyze', filename=file.name) }}" class="list-group-item list-group-item-action">
+                                    <a href="{{ url_for('get_results', type='file', filename=file.name) }}" class="list-group-item list-group-item-action">
                                         <div class="d-flex w-100 justify-content-between">
                                             <h6 class="mb-1"><i class="fas fa-file-alt text-primary me-2"></i>{{ file.name }}</h6>
                                             <small class="text-muted">{{ file.time }}</small>

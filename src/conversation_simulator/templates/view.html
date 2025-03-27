@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Conversation</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        .view-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+        .conversation {
+            font-family: monospace;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            max-height: 600px;
+            overflow-y: auto;
+            line-height: 1.2;
+        }
+        /* Remove white-space: pre-wrap to prevent extra whitespace */
+        .conversation p {
+            margin: 0;
+            padding: 0;
+            white-space: normal;
+        }
+        .doctor-line {
+            color: #0d6efd;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+        .patient-line {
+            color: #198754;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+        .metadata {
+            font-family: monospace;
+            background-color: #e9ecef;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            white-space: pre-wrap;
+        }
+        .flash-message {
+            margin-bottom: 1.5rem;
+        }
+        .diagnosis-badge {
+            background-color: #dc3545;
+            color: white;
+            font-weight: bold;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.5rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="view-container">
+            <h1 class="text-center">{{ filename }}</h1>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% set metadata_lines = [] %}
+            {% set conversation_lines = [] %}
+            {% set diagnosis = "Unknown" %}
+
+            {% for line in content.split('\n') %}
+                {% if line.startswith('#') %}
+                    {% set _ = metadata_lines.append(line) %}
+                    {% if "# Diagnosis:" in line %}
+                        {% set diagnosis = line.replace("# Diagnosis:", "").strip() %}
+                    {% endif %}
+                {% elif line.strip() %}
+                    {% set _ = conversation_lines.append(line) %}
+                {% endif %}
+            {% endfor %}
+
+            {% if metadata_lines %}
+                <div class="metadata">
+                    {% for line in metadata_lines %}
+                        {% if "# Diagnosis:" in line %}
+                            <strong>{{ line.replace("# Diagnosis:", "# Diagnosis:") }}</strong> <span class="diagnosis-badge">{{ diagnosis }}</span>
+                        {% else %}
+                            {{ line }}
+                        {% endif %}
+                        {% if not loop.last %}<br>{% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="conversation" id="conversation-text">
+                {% for line in conversation_lines %}
+                    {% if line.startswith('Doctor:') %}
+                        <p class="doctor-line">{{ line }}</p>
+                    {% elif line.startswith('Patient:') %}
+                        <p class="patient-line">{{ line }}</p>
+                    {% else %}
+                        <p>{{ line }}</p>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <div>
+                    <a href="/conversations" class="btn btn-primary">Back to List</a>
+                    <a href="/" class="btn btn-outline-secondary">Generate New</a>
+                </div>
+                <button class="btn btn-outline-success" onclick="copyToClipboard()">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const text = document.getElementById('conversation-text').innerText;
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Conversation copied to clipboard!');
+            }, function(err) {
+                console.error('Could not copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,27 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="46a1cf2d-4f03-4973-9583-d6050da49350" name="Changes" comment="" />
+    <list default="true" id="46a1cf2d-4f03-4973-9583-d6050da49350" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/../src/app.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/soap_analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/../src/soap_analysis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/static/css/css_style.css" beforeDir="false" afterPath="$PROJECT_DIR$/../src/static/css/css_style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/../src/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../src/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/templates/result.html" beforeDir="false" afterPath="$PROJECT_DIR$/../src/templates/result.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/uploads/recent_files.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../src/uploads/recent_files.txt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 4
-}]]></component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
   <component name="ProjectId" id="2uBHpdsL1Oxfe1yOqoe02NOUcmZ" />
   <component name="ProjectViewState">
     <option name="autoscrollFromSource" value="true" />
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/warnd/devel/hoffman_summarizer&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>

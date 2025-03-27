@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Conversations</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+        .list-container {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .table {
+            background-color: white;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .flash-message {
+            margin-bottom: 1.5rem;
+        }
+        .no-conversations {
+            text-align: center;
+            padding: 2rem;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+        .diagnosis-badge {
+            background-color: #dc3545;
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+        }
+        .model-badge {
+            background-color: #6610f2;
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+        }
+        .length-badge {
+            background-color: #20c997;
+            color: white;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="list-container">
+            <h1 class="text-center">Saved Conversations</h1>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% if conversations %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Diagnosis</th>
+                                <th>Length</th>
+                                <th>Model</th>
+                                <th>Created</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for conv in conversations %}
+                                <tr>
+                                    <td>{{ conv.patient_name }}</td>
+                                    <td><span class="diagnosis-badge">{{ conv.diagnosis }}</span></td>
+                                    <td><span class="length-badge">{{ conv.length }}</span></td>
+                                    <td><span class="model-badge">{{ conv.model }}</span></td>
+                                    <td>{{ conv.created }}</td>
+                                    <td>
+                                        <a href="{{ url_for('view_conversation', filename=conv.filename) }}" class="btn btn-sm btn-primary">View</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="no-conversations">
+                    <p class="mb-0">No conversations have been generated yet.</p>
+                </div>
+            {% endif %}
+
+            <div class="d-grid gap-2 mt-3">
+                <a href="/" class="btn btn-primary">Generate New Conversation</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
